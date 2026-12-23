@@ -1,0 +1,16 @@
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js dependencies and logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local operating-system/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
