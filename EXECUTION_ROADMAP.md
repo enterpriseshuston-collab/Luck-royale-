@@ -111,3 +111,26 @@ No real-money launch unless every item is evidenced:
 ## Immediate next milestone
 
 Complete the demo product and prepare a regulator inquiry pack. The founder's only immediate external task should be to have an eligible adult legal owner and Nigerian gaming lawyer confirm the ownership/eligibility position and send the inquiry to the current Rivers regulator. No deposits or paid ticket sales.
+
+## Build progress — 23 December 2026
+
+### Completed technical work
+- Public static website remains a pre-launch demonstration; no real payments, paid tickets, prizes, withdrawals, or live draws are enabled.
+- Separate Node.js/Express backend deployed on Render at `https://luck-royale-api.onrender.com`.
+- Render PostgreSQL instance is available in Singapore.
+- Backend `DATABASE_URL` is present in the service environment.
+- Backend now performs idempotent creation of the initial `payment_attempts` table and status index at startup.
+- Verified through a read-only database inspection that `public.payment_attempts` exists with 12 columns.
+- Latest backend code commit: `873b5f38d02da13fe3741f9ad4e43bc453828bbd`; latest deployment for that commit reported `live`.
+- Monnify TEST API key is stored server-side in Render. No payment test has been run.
+
+### Current blockers / next work
+- Monnify TEST secret key and TEST contract code are not configured; sandbox checkout cannot be authenticated or initialized until both are provided privately in Render.
+- The database password was pasted into chat during setup. Rotate the database credentials in Render before any production use, then update `DATABASE_URL` with the replacement connection string. Do not repeat or commit the old value.
+- The current Render MCP database query capability is read-only; do not claim it can perform write migrations. The backend startup migration is the method currently used for the initial sandbox table.
+- Health endpoint is configured as `/healthz`; Render reported the service live and logs showed the server listening. An independent external HTTP probe was not available in this environment.
+- Payment integration remains sandbox-only and must not issue wallet funds, paid entries, tickets, or prizes.
+- Regulatory inquiry and written Monnify approval for the exact business model remain preconditions for any production payment flow.
+
+### Immediate next technical milestone
+Finish a sandbox-only integration check after the missing Monnify TEST secret and contract code are added privately. Then build non-monetary demo account, referral, and draw-history flows, with no real-money ticketing or cash prizes.
