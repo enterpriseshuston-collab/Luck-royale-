@@ -8,7 +8,7 @@ const { Pool } = pg;
 const app = express();
 app.disable("x-powered-by");
 app.use(helmet());
-app.use(express.json({ limit: "32kb" }));
+app.use(express.json({ limit: "32kb", verify: (req, _res, buffer) => { req.rawBody = Buffer.from(buffer); } }));
 app.use("/api/", rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false }));
 
 const port = Number(process.env.PORT || 10000);
@@ -140,17 +140,17 @@ app.post("/api/sandbox/payments/verify", async (req, res) => {
   }
 });
 
-app.post("/api/sandbox/monnify-webhook", express.raw({ type: "application/json", limit: "32kb" }), async (req, res) => {
+app.post("/api/sandbox/monnify-webhook", async (req, res) => {
   try {
     ensureSandbox();
-    const payload = JSON.parse(req.body.toString("utf8"));
+    const payload = req.body;
     const paymentReference = payload?.eventData?.paymentReference;
     if (typeof paymentReference !== "string") return res.status(400).json({ received: false });
     // Sandbox webhooks may omit monnify-signature. The payment is never marked paid
     // from a webhook alone; the verification endpoint performs a server-to-server check.
     const signature = req.get("monnify-signature");
     if (signature) {
-      const expected = createHash("sha512").update(process.env.MONNIFY_SECRET_KEY + req.body).digest("hex");
+      const expected = createHash("sha512").update(process.env.MONNIFY_SECRET_KEY + (req.rawBody || Buffer.from(""))).digest("hex");
       const a = Buffer.from(signature, "hex");
       const b = Buffer.from(expected, "hex");
       if (a.length !== b.length || !timingSafeEqual(a, b)) return res.status(401).json({ received: false });
