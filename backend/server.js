@@ -60,7 +60,26 @@ async function verifyMonnifyPayment(paymentReference) {
   return data.responseBody;
 }
 
-app.get("/healthz", (_req, res) => res.json({ ok: true, service: "luck-royale-backend", mode: sandbox ? "sandbox" : "disabled" }));
+app.get("/healthz", (_req, res) => res.json({
+  ok: true,
+  service: "luck-royale-backend",
+  mode: sandbox ? "sandbox" : "disabled"
+}));
+
+app.get("/readyz", async (_req, res) => {
+  try {
+    if (!pool) return res.status(503).json({ ready: false, database: "not_configured" });
+    await pool.query("SELECT 1");
+    return res.json({
+      ready: true,
+      database: "connected",
+      sandboxCredentialsConfigured: configured,
+      paymentsEnabled: false
+    });
+  } catch {
+    return res.status(503).json({ ready: false, database: "unavailable" });
+  }
+});
 
 app.post("/api/sandbox/payments/initialize", async (req, res) => {
   try {
