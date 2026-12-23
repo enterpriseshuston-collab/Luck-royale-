@@ -1,0 +1,113 @@
+# Luck Royale — Execution Roadmap
+
+Updated: 23 December 2026
+
+## Project owner brief
+
+Build Luck Royale as a polished Nigerian Naira-first lottery-style product, with the lottery as the primary experience and the arcade as secondary. The proposed commercial model in the brief is ₦100 per ticket, one ₦10,000 prize per draw, 12-hour rounds, and referral-based additional draw weight.
+
+**Current operating mode: pre-launch demonstration only.** No real deposits, paid entries, cash prizes, withdrawals, or live random draw may be enabled until the legal operator, regulator approvals, payment-provider written approval, age/jurisdiction controls, and independent security review are complete. Do not disguise lottery payments as another product.
+
+## Work split
+
+### Builder / technical execution (ChatGPT can prepare and implement)
+- Maintain the GitHub project and product specification.
+- Build the responsive frontend and accessible player flows.
+- Build a demo account, demo ticket wallet, demo referral dashboard, demo round timer, simulated draw animation, and clearly marked demo reports.
+- Design the backend and database schema for a future authorised operation without activating real-money features.
+- Prepare test plans, deployment checklists, support/terms drafts, security requirements, and regulator/payment-provider inquiry drafts.
+- Inspect GitHub commits and Render deployment status; report only verified deployment results.
+- Keep secrets out of source code and browser JavaScript.
+
+### Founder / authorised adult / professional actions (cannot be performed or represented by ChatGPT)
+- Decide who the legal business owner is and ensure that person is legally eligible.
+- Engage a Nigerian gaming/regulatory lawyer.
+- Incorporate the business through CAC if counsel confirms the correct structure and objects.
+- Obtain the applicable Rivers State authorisation and any other state authorisations before targeting residents there.
+- Obtain written payment-provider acceptance for this exact lottery model.
+- Open and control the legitimate business bank/settlement account.
+- Provide truthful KYC and beneficial ownership information directly to the relevant providers and authorities.
+- Pay official fees only after verifying the regulator, invoice, and official payment channel.
+- Sign applications, declarations, contracts, and legal terms.
+- Arrange insurance/bank guarantee/capital requirements if imposed by the applicable regulator.
+- Approve the final commercial rules and appoint independent legal/accounting/security reviewers.
+
+## Regulatory research findings (not legal advice)
+
+1. The Supreme Court judgment of 22 November 2024 in A.G. Lagos State & Ors v A.G. Federation & Ors (SC/1/2008) affirmed state legislative competence over lotteries within states. Do not assume a single national licence automatically covers all Nigerian states.
+2. The Federation of State Gaming Regulators of Nigeria (FSGRN) published a notice on 16 December 2026 distinguishing corporate income tax from state gaming licences, Good Causes Levy, and other regulatory obligations. Tax registration is not a gaming licence.
+3. A 2025 Aluko & Oyebode state regulatory tracker identifies the Rivers Gaming (Licensing) Law and Casino (Licensing and Taxation) Law, and says the Rivers State Board of Internal Revenue regulates gaming within the state. This secondary-source finding must be confirmed with the current Rivers authority and local counsel.
+4. The exact current Rivers licensing authority, application route, licence category for this specific online paid-entry draw, fees, capital/security requirements, reporting, tax/levy basis, and permitted online reach remain to be confirmed in writing.
+5. Nationwide online availability raises multi-state jurisdiction questions. Do not open access to other states until counsel maps the required authorisations and geo-restrictions.
+
+Research links:
+- Supreme Court ruling coverage: https://www.channelstv.com/2024/11/22/supreme-court-nullifies-national-lottery-act/
+- FSGRN notice: https://fsgrn.org/clarification-on-corporate-income-tax-and-the-distinct-licensing-and-regulatory-obligations-of-gaming-operators-in-nigeria/
+- Aluko & Oyebode state tracker: https://aluko-oyebode.com/wp-content/uploads/2026/07/State-Regulation-in-the-Gaming-Sector-Update-May-1.pdf
+
+## Phase 0 — Keep demo safe and accurate
+- Retain prominent pre-launch/demo notices.
+- Demo credits and demo tickets have no monetary value and cannot be bought, redeemed, or withdrawn.
+- Disable all payment gateway buttons, deposit instructions, cashout and real prize claims.
+- Do not display fabricated players, referral counts, live odds, winners, or financial balances.
+- Clearly label countdowns and spinning-wheel outcomes as simulations.
+- Do not collect bank details, card details, PINs, OTPs, or payment credentials.
+
+## Phase 1 — Define the product and rules
+Before legal submission, prepare a versioned scheme document answering:
+- Is this a public lottery, raffle, prize competition, or another regulated product under Rivers law? Obtain counsel/regulator classification.
+- Who may participate, minimum age, identity checks, excluded jurisdictions, and geolocation rules.
+- Exact 12-hour schedule and Africa/Lagos timezone; handling of outages, late payments, refunds, and interrupted rounds.
+- Exact referral formula, qualification, cap, anti-self-referral and anti-fraud checks.
+- Ticket issuance, unique code format, cancellation/refund/chargeback rules.
+- Prize funding, unclaimed prizes, winner verification, payout deadlines, tax withholding if applicable.
+- Independent draw verification, audit publication, complaints and dispute process.
+- Advertising, responsible-gaming controls, limits, self-exclusion, and customer support.
+
+## Phase 2 — Regulator and legal review
+1. Ask Rivers State's current competent gaming authority to identify itself and confirm the law and licence category applicable to an online, paid-entry, chance-based draw with cash prizes and referral-weighted entries.
+2. Request the current application pack, fees, documents, technical standards, capital/security requirements, levy/reporting schedule, inspection process, and approval timelines.
+3. Ask whether approval covers only Rivers residents and what is required before accepting players in other states.
+4. Ask whether the proposed referral mechanic changes the licence category or requires separate approval.
+5. Have Nigerian gaming counsel review the scheme, company structure, consumer terms, data protection, AML/KYC, advertising and tax treatment.
+6. Do not file or pay using outdated federal/NLRC materials as if they were current Rivers requirements.
+
+## Phase 3 — Company, finance and provider onboarding
+- Incorporate the correct legal entity after counsel confirms its objects and ownership requirements.
+- Obtain tax registration and accounting advice; this does not replace gaming authorisation.
+- Open a business bank account in the legal entity's name.
+- Send the complete scheme and licence evidence to candidate providers (for example Paystack or Monnify) and request written approval for the exact lottery transactions.
+- Compare only providers that approve the model in writing, including bank transfer/virtual account, card/USSD availability, settlement timing, webhook security, fees, reserves, refunds, disputes, payout support, and prohibited-business clauses.
+- Keep customer funds, prize liabilities, taxes/levies, refunds, and operating surplus separately accounted for. Never treat gross collections as owner profit.
+- Never route customer funds through an unrelated personal account or obscure the purpose of payment.
+
+## Phase 4 — Production engineering (only after gates clear)
+Target architecture:
+- Frontend: responsive Next.js/TypeScript application.
+- API: server-side TypeScript service with schema validation and role-based access.
+- Database: PostgreSQL with immutable financial/draw audit events.
+- Auth: managed authentication, verified email/phone, age/identity checks as legally required, MFA for administrators.
+- Payments: provider adapter; server-created payment references; signed webhook verification; idempotency; reconciliation; refunds.
+- Tickets: transactionally issue one unique ticket record per paid ticket only after verified successful payment.
+- Referrals: server-verified attribution, duplicate/self-referral detection, published formula and caps.
+- Draw: lock round and entry snapshot; use cryptographically secure random selection on server; preserve snapshot hash, algorithm/version, timestamp, operator and independent audit data. Animation only visualises the already-determined result.
+- Finance: double-entry ledger; prize reserve; fees; refunds/chargebacks; taxes/levies; payout approvals; reconciliation.
+- Operations: backups, monitoring, alerts, incident response, access logs, security testing, disaster recovery.
+
+## Phase 5 — Acceptance and launch gates
+No real-money launch unless every item is evidenced:
+- Signed legal opinion and confirmed licence category.
+- Valid regulator licence/approval for every territory served.
+- Provider written approval for the exact product and transaction flow.
+- Business bank account and approved settlement/payout structure.
+- Published rules, terms, privacy notice, refund and complaints policies.
+- Age, identity, location and responsible-play controls tested.
+- Payment webhook, duplicate-event, chargeback, refund and reconciliation tests passed.
+- Independent draw fairness/security review completed.
+- Prize reserve and payout process tested with non-customer test funds.
+- Production penetration test, backup restore and incident response exercise passed.
+- Regulator reporting and ongoing levy/tax calendar documented.
+
+## Immediate next milestone
+
+Complete the demo product and prepare a regulator inquiry pack. The founder's only immediate external task should be to have an eligible adult legal owner and Nigerian gaming lawyer confirm the ownership/eligibility position and send the inquiry to the current Rivers regulator. No deposits or paid ticket sales.
