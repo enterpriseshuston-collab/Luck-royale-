@@ -25,7 +25,7 @@ Attach a PostgreSQL database and set these variables on the **backend service on
 
 Never put the secret key in frontend JavaScript or commit it to GitHub.
 
-Run `schema.sql` once against the database before testing. Set the Monnify transaction-completion webhook URL to:
+The backend now creates the initial `payment_attempts` table and index idempotently during startup. Keep `schema.sql` as the documented reference for the same initial schema. Confirm the table exists before sandbox testing. Set the Monnify transaction-completion webhook URL to:
 `https://YOUR-BACKEND.onrender.com/api/sandbox/monnify-webhook`
 
 ## Endpoints
