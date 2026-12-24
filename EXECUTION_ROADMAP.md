@@ -160,3 +160,6 @@ Finish a sandbox-only integration check after the missing Monnify TEST secret an
 - Replaced passive game placeholders with three playable 2D browser demos: Royale Runner (animated pixel runner with jump controls), Royal Memory (flip-and-match board), and Number Quest (sequence puzzle).
 - Added retro pixel-art canvas rendering and mobile tap controls for the runner. All games are free, score-only demonstrations with no stakes or prizes.
 - Frontend changes are committed on `main`; backend demo APIs remain committed on `backend-integration`. Both Render services are configured for automatic deploy on commit. Deployment and browser-level verification are still required before describing the new experience as live.
+
+
+- Final UI pass: renamed primary navigation around the Ticket Hall, upgraded the ticket wallet presentation, and added a compact four-destination mobile dock for Home, Tickets, Arcade and Profile.
