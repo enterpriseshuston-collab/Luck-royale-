@@ -151,3 +151,12 @@ Finish a sandbox-only integration check after the missing Monnify TEST secret an
 - Added a smoke-test plan at `backend/DEMO_API_TEST_PLAN.md`.
 - GitHub branch heads contain the new work. Render's latest deployment list has not yet shown deployments for these newest commits, so the new routes and frontend changes are **committed but not yet verified live**.
 - Before calling the feature complete, confirm both Render services deploy their respective latest branch commits, then run the smoke tests. If deployment does not start automatically, resolve the Render auto-deploy connection rather than claiming the feature is live.
+
+
+### Visual redesign and 2D arcade — 24 December 2026
+
+- Redesigned the main Luck Royale landing experience with a premium dark-navy and gold visual system, responsive layouts, refined cards, hover states, and subtle animated crown/orbit details.
+- Repositioned the ticket hall as the primary product experience: hero calls to action lead to ticket preview and the player's ticket wallet; the arcade remains a secondary destination.
+- Replaced passive game placeholders with three playable 2D browser demos: Royale Runner (animated pixel runner with jump controls), Royal Memory (flip-and-match board), and Number Quest (sequence puzzle).
+- Added retro pixel-art canvas rendering and mobile tap controls for the runner. All games are free, score-only demonstrations with no stakes or prizes.
+- Frontend changes are committed on `main`; backend demo APIs remain committed on `backend-integration`. Both Render services are configured for automatic deploy on commit. Deployment and browser-level verification are still required before describing the new experience as live.
