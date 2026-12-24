@@ -57,24 +57,82 @@
 <div class="gamecard"><div><div class="gameicon">➤</div><h3>Royale Run</h3><p>An endless-runner arcade concept with score tracking.</p></div><span class="status off">COMING SOON</span></div>
 </div><div class="notice">Game listings are concepts, not paid games. No game currently accepts stakes or offers cash/value prizes.</div></section>
 <section id="rankings" class="view"><div class="sectionhead"><div><div class="eyebrow">Community standings</div><h2>Royale rankings</h2><p class="muted">No live participants or odds are displayed during pre-launch.</p></div><span class="status off">NO LIVE DATA</span></div><div class="panel"><table class="table"><thead><tr><th>Metric</th><th>What will be shown</th></tr></thead><tbody><tr><td>Top participants</td><td>Verified eligible entries by draw</td></tr><tr><td>Referral rankings</td><td>Valid referrals, with fraud checks</td></tr><tr><td>Draw history</td><td>Published draw IDs and verified results</td></tr><tr><td>Odds information</td><td>Published entry-weight formula and eligible pool</td></tr></tbody></table><p class="muted" style="font-size:12px;margin-top:14px">A live leaderboard will only appear after the backend records verified activity. This preview does not fabricate winners or player statistics.</p></div></section>
-<section id="account" class="view"><div class="sectionhead"><div><div class="eyebrow">Player area</div><h2>My Luck Royale account</h2><p class="muted">Account registration and authentication are not connected in this static preview.</p></div><span class="status off">NOT CONNECTED</span></div><div class="grid2"><div class="panel"><h2>Player sign-in</h2><div class="formrow"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" disabled></div><div class="formrow"><label for="password">Password</label><input id="password" type="password" placeholder="Password" disabled></div><button class="goldbtn" style="width:100%" disabled>Account system coming soon</button></div><div class="panel"><h2>Player dashboard</h2><p class="muted">The full account area is planned to show:</p><ul class="muted"><li>Ticket and draw history</li><li>Referral link and verified referrals</li><li>Entry weight and published odds</li><li>Account and responsible-play settings</li><li>Winner notices and support history</li></ul></div></div></section>
+<section id="account" class="view"><div class="sectionhead"><div><div class="eyebrow">Player area</div><h2>My Luck Royale demo profile</h2><p class="muted">Create a free demonstration profile. This is not a secure production account.</p></div><span class="status off">DEMO ONLY</span></div><div class="grid2"><div class="panel"><h2>Create demo profile</h2><div class="formrow"><label for="demoName">Display name</label><input id="demoName" maxlength="24" placeholder="Choose a display name" autocomplete="nickname"></div><div class="formrow"><label for="demoReferral">Referral code (optional)</label><input id="demoReferral" maxlength="20" placeholder="Friend's demo code" autocomplete="off"></div><button class="goldbtn" id="createDemoProfile" style="width:100%" onclick="createDemoProfile()">Create free demo profile</button><p class="muted" id="accountMessage" style="font-size:12px"></p><div class="notice"><strong>Important:</strong> No password or sensitive information is requested. Demo profiles are not private accounts and must not be used for real money, paid entries or prizes.</div></div><div class="panel"><h2>Your demo dashboard</h2><div id="demoDashboard"><p class="muted">Create a demo profile to see your referral code and free demo ticket count.</p></div></div></div></section>
 <section id="rules" class="view"><div class="sectionhead"><div><div class="eyebrow">Important information</div><h2>Rules and launch conditions</h2></div></div><div class="panel"><h3>Pre-launch status</h3><p class="muted">Luck Royale is currently a website preview. No ticket purchase, lottery entry, payment, cash prize, withdrawal or live draw is active.</p><h3>Proposed draw model</h3><p class="muted">₦100 per ticket; one ₦10,000 winner per draw; a 12-hour draw cycle; referrals improve odds through additional entry weight. Final referral formula and complete rules must be published before any entry sales.</p><h3>Fairness and security</h3><p class="muted">A production system requires server-side ticket records, verified payment webhooks, unique transaction references, anti-duplicate and anti-fraud checks, an auditable random selection process, immutable draw logs, and protected administrator access.</p><h3>Payment and legal approvals</h3><p class="muted">The operator must obtain the applicable gaming authorization for the markets served and written acceptance from the chosen payment provider before accepting entry fees. The payment provider must be told clearly that the transaction is for lottery entries; checkout must not disguise the transaction.</p><h3>Prize and surplus accounting</h3><p class="muted">The ledger must separately record gross ticket sales, processor fees, refunds/chargebacks, taxes and regulatory levies, the fully funded prize reserve, and any net surplus. The prize obligation is accounted for before owner distributions.</p></div></section>
 </main>
 <footer class="wrap foot"><div class="brand"><span class="crest">♛</span><span>LUCK ROYALE</span></div><div class="footlinks"><button onclick="go('rules')">Rules & launch status</button><button onclick="go('how')">How it works</button><button onclick="go('games')">Arcade</button></div><div>FORTUNE FAVOURS THE BOLD.</div><p>Pre-launch website preview. No live lottery, payment collection, cash prizes or withdrawals. © 2026 Luck Royale.</p></footer>
 <script>
 let qty=1;
 let demoTickets=[];
+let demoPlayer=null;
+const API_BASE="https://luck-royale-api.onrender.com";
 const naira=n=>"₦"+Number(n).toLocaleString("en-NG");
 const roundEndsAt=Date.now()+12*60*60*1000;
-function makeTicketCode(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="LR-";for(let i=0;i<10;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s;}
-function issueDemoTickets(){for(let i=0;i<qty;i++){demoTickets.push({code:makeTicketCode(),round:"DEMO-001",status:"Demo entry"});}renderTicketWallet();document.getElementById("ticketIssueMsg").textContent=qty+" free demo ticket code(s) generated. No payment was made.";go("tickets");}
-function renderTicketWallet(){document.getElementById("ticketCount").textContent=demoTickets.length;const body=document.getElementById("ticketRows");body.innerHTML=demoTickets.length?demoTickets.map(t=>"<tr><td><strong>"+t.code+"</strong></td><td>"+t.round+"</td><td>"+t.status+"</td></tr>").join(""):'<tr><td colspan="3" class="muted">No demo tickets generated yet.</td></tr>';}
+async function api(path, options={}) {
+  const response=await fetch(API_BASE+path,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+  const data=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
+  if(!response.ok) throw new Error(data.error||"Request failed. Please try again.");
+  return data;
+}
+async function createDemoProfile(){
+  const message=document.getElementById("accountMessage");
+  const button=document.getElementById("createDemoProfile");
+  const displayName=document.getElementById("demoName").value.trim();
+  const referralCode=document.getElementById("demoReferral").value.trim();
+  button.disabled=true; message.textContent="Creating your free demo profile…";
+  try{
+    const data=await api("/api/demo/players",{method:"POST",body:JSON.stringify({displayName,referralCode})});
+    demoPlayer=data.player;
+    localStorage.setItem("lr_demo_player_id",demoPlayer.id);
+    message.textContent="Demo profile created. No payment or real lottery entry was made.";
+    await loadDemoDashboard();
+  }catch(error){message.textContent=error.message;}
+  finally{button.disabled=false;}
+}
+async function loadDemoDashboard(){
+  if(!demoPlayer){
+    const id=localStorage.getItem("lr_demo_player_id");
+    if(!id)return;
+    try{const data=await api("/api/demo/players/"+encodeURIComponent(id));demoPlayer=data.player;}
+    catch{localStorage.removeItem("lr_demo_player_id");demoPlayer=null;return;}
+  }
+  const referrals=Number(demoPlayer.verified_demo_referrals||0);
+  const count=Number(demoPlayer.demo_ticket_count||0);
+  document.getElementById("demoDashboard").innerHTML=
+    "<p><strong>"+escapeHtml(demoPlayer.display_name)+"</strong></p>"+
+    "<p class='muted'>Your demo referral code</p><div class='drawbox'><strong style='color:var(--gold2);font-size:22px'>"+escapeHtml(demoPlayer.referral_code)+"</strong></div>"+
+    "<button class='outline' onclick='copyDemoReferral()'>Copy referral code</button>"+
+    "<div class='rowline'><span class='muted'>Demo referrals</span><b>"+referrals+"</b></div>"+
+    "<div class='rowline'><span class='muted'>Free demo ticket codes</span><b>"+count+"</b></div>"+
+    "<p class='muted' style='font-size:12px'>These are demonstration counts only. They do not improve real odds or create a prize claim.</p>";
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function copyDemoReferral(){if(!demoPlayer)return;try{await navigator.clipboard.writeText(demoPlayer.referral_code);document.getElementById("accountMessage").textContent="Referral code copied.";}catch{document.getElementById("accountMessage").textContent="Your code is "+demoPlayer.referral_code;}}
+async function issueDemoTickets(){
+  const msg=document.getElementById("ticketIssueMsg");
+  if(!demoPlayer){msg.textContent="Create a free demo profile first.";go("account");return;}
+  msg.textContent="Generating free demo codes…";
+  try{
+    const data=await api("/api/demo/players/"+encodeURIComponent(demoPlayer.id)+"/tickets",{method:"POST",body:JSON.stringify({quantity:qty})});
+    msg.textContent=data.tickets.length+" free demo code(s) generated. No payment or lottery entry was made.";
+    await renderTicketWallet();await loadDemoDashboard();go("tickets");
+  }catch(error){msg.textContent=error.message;}
+}
+async function renderTicketWallet(){
+  const body=document.getElementById("ticketRows");
+  if(!demoPlayer){demoTickets=[];}
+  else{try{const data=await api("/api/demo/players/"+encodeURIComponent(demoPlayer.id)+"/tickets");demoTickets=data.tickets;}catch{demoTickets=[];}}
+  document.getElementById("ticketCount").textContent=demoTickets.length;
+  body.innerHTML=demoTickets.length?demoTickets.map(t=>"<tr><td><strong>"+escapeHtml(t.ticket_code)+"</strong></td><td>DEMO</td><td>Free demo code</td></tr>").join(""):'<tr><td colspan="3" class="muted">No demo tickets generated yet.</td></tr>';
+}
 function tickRound(){const left=Math.max(0,roundEndsAt-Date.now());const h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);const timer=document.getElementById("roundTimer");if(timer)timer.textContent=[h,m,s].map(n=>String(n).padStart(2,"0")).join(":");if(left===0){const st=document.getElementById("roundStatus");if(st)st.textContent="Demo round ended. No real winner or cash prize is generated.";const title=document.getElementById("resultTitle");if(title)title.textContent="Demo round closed";const result=document.getElementById("resultText");if(result)result.textContent="This is only a visual simulation. A real draw requires a secure server-side draw record, published result, winner verification and approved prize payout.";}}
 setInterval(tickRound,1000);
-function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const target=document.getElementById(id);if(target){target.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}}
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const target=document.getElementById(id);if(target){target.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});if(id==="account")loadDemoDashboard();if(id==="tickets")renderTicketWallet();}}
 function updateOrder(){document.getElementById("qty").textContent=qty;document.getElementById("total").textContent=naira(qty*100);document.getElementById("sumQty").textContent=qty;document.getElementById("sumTotal").textContent=naira(qty*100);document.querySelectorAll(".ticket").forEach(b=>b.classList.toggle("active",Number(b.dataset.q)===qty));}
 function setQty(n){qty=n;updateOrder();}
 function changeQty(n){qty=Math.max(1,Math.min(100,qty+n));updateOrder();}
 updateOrder();
+loadDemoDashboard();
+renderTicketWallet();
 </script>
 </body></html>
