@@ -142,3 +142,12 @@ Finish a sandbox-only integration check after the missing Monnify TEST secret an
 - Added API routes to create a demo profile, optionally attribute an existing demo referral code, view demo referral/ticket counts, issue free demo codes, and read published demo history.
 - These routes are deliberately not production authentication: demo profile IDs are locators, not secure login credentials. No passwords, bank data, deposits, wallet balances, paid entries, odds calculation, or prizes are created.
 - Next engineering step: deploy and verify these routes, then connect the pre-launch frontend to them with clear demo-only labels. Production account security remains a separate phase requiring secure authentication, verification, privacy controls, and security review.
+
+
+### Frontend/API connection and deployment state — 24 December 2026
+
+- The static frontend now contains a free demo-profile form, referral-code display, and API-backed free demo ticket history.
+- The frontend calls the backend at `https://luck-royale-api.onrender.com`; the backend now permits browser API requests only from the configured `PUBLIC_SITE_URL` origin.
+- Added a smoke-test plan at `backend/DEMO_API_TEST_PLAN.md`.
+- GitHub branch heads contain the new work. Render's latest deployment list has not yet shown deployments for these newest commits, so the new routes and frontend changes are **committed but not yet verified live**.
+- Before calling the feature complete, confirm both Render services deploy their respective latest branch commits, then run the smoke tests. If deployment does not start automatically, resolve the Render auto-deploy connection rather than claiming the feature is live.
