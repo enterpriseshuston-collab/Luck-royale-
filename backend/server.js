@@ -8,6 +8,21 @@ const { Pool } = pg;
 const app = express();
 app.disable("x-powered-by");
 app.use(helmet());
+// Permit browser calls only from the published Luck Royale frontend origin.
+const allowedFrontendOrigin = process.env.PUBLIC_SITE_URL || "https://luck-royale.onrender.com";
+app.use((req, res, next) => {
+  const origin = req.get("origin");
+  if (origin === allowedFrontendOrigin) {
+    res.setHeader("Access-Control-Allow-Origin", allowedFrontendOrigin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(origin === allowedFrontendOrigin ? 204 : 403);
+  }
+  return next();
+});
 app.use(express.json({ limit: "32kb", verify: (req, _res, buffer) => { req.rawBody = Buffer.from(buffer); } }));
 app.use("/api/", rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false }));
 
