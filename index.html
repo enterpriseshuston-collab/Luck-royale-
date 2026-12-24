@@ -85,6 +85,7 @@ async function createDemoProfile(){
     demoPlayer=data.player;
     localStorage.setItem("lr_demo_player_id",demoPlayer.id);
     message.textContent="Demo profile created. No payment or real lottery entry was made.";
+    demoPlayer=null;
     await loadDemoDashboard();
   }catch(error){message.textContent=error.message;}
   finally{button.disabled=false;}
@@ -110,7 +111,7 @@ function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&a
 async function copyDemoReferral(){if(!demoPlayer)return;try{await navigator.clipboard.writeText(demoPlayer.referral_code);document.getElementById("accountMessage").textContent="Referral code copied.";}catch{document.getElementById("accountMessage").textContent="Your code is "+demoPlayer.referral_code;}}
 async function issueDemoTickets(){
   const msg=document.getElementById("ticketIssueMsg");
-  if(!demoPlayer){msg.textContent="Create a free demo profile first.";go("account");return;}
+  if(!demoPlayer){document.getElementById("demoReferral").value=document.getElementById("refcode").value.trim();msg.textContent="Create a free demo profile first. Your referral code has been carried over.";go("account");return;}
   msg.textContent="Generating free demo codes…";
   try{
     const data=await api("/api/demo/players/"+encodeURIComponent(demoPlayer.id)+"/tickets",{method:"POST",body:JSON.stringify({quantity:qty})});
@@ -132,7 +133,7 @@ function updateOrder(){document.getElementById("qty").textContent=qty;document.g
 function setQty(n){qty=n;updateOrder();}
 function changeQty(n){qty=Math.max(1,Math.min(100,qty+n));updateOrder();}
 updateOrder();
-loadDemoDashboard();
+loadDemoDashboard().then(()=>renderTicketWallet());
 renderTicketWallet();
 </script>
 </body></html>
