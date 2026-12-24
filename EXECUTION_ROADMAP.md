@@ -134,3 +134,11 @@ Complete the demo product and prepare a regulator inquiry pack. The founder's on
 
 ### Immediate next technical milestone
 Finish a sandbox-only integration check after the missing Monnify TEST secret and contract code are added privately. Then build non-monetary demo account, referral, and draw-history flows, with no real-money ticketing or cash prizes.
+
+
+### Demo player/referral API work — 24 December 2026
+
+- Added database tables for anonymous demo profiles, free demo ticket codes, and explicitly published demo draw-history records.
+- Added API routes to create a demo profile, optionally attribute an existing demo referral code, view demo referral/ticket counts, issue free demo codes, and read published demo history.
+- These routes are deliberately not production authentication: demo profile IDs are locators, not secure login credentials. No passwords, bank data, deposits, wallet balances, paid entries, odds calculation, or prizes are created.
+- Next engineering step: deploy and verify these routes, then connect the pre-launch frontend to them with clear demo-only labels. Production account security remains a separate phase requiring secure authentication, verification, privacy controls, and security review.
