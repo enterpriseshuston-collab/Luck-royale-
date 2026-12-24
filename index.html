@@ -49,6 +49,34 @@ body{background:radial-gradient(ellipse at 82% -12%,#49331666 0,transparent 34%)
 @media(max-width:540px){.ticket-hero{grid-template-columns:1fr}.ticket-stamp{display:none}.hero h1{letter-spacing:-2px}.arcade-shell{padding:11px}.arcade-screen{min-height:210px}}
 
 .mobile-dock{display:none}@media(max-width:820px){body{padding-bottom:78px}.mobile-dock{position:fixed;z-index:30;left:12px;right:12px;bottom:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;border:1px solid #3b4b5e;border-radius:17px;background:#0c131ded;backdrop-filter:blur(18px);box-shadow:0 12px 35px #0009}.mobile-dock button{border:0;background:transparent;color:#b9c6d3;font-size:10px;font-weight:700;display:grid;gap:3px;justify-items:center;padding:5px}.mobile-dock button span{font-size:18px;color:#f1d18a}}
+
+/* LOTTERY-FIRST HOMEPAGE */
+.lottery-home-hero{grid-template-columns:1.02fr .98fr;gap:38px;align-items:center;padding-top:54px}
+.lottery-copy h1{font-size:clamp(40px,5.5vw,67px);letter-spacing:-3px}
+.lottery-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.physical-ticket-wrap{position:relative;min-height:345px;display:grid;place-items:center;padding:24px}
+.physical-ticket{position:relative;z-index:1;width:min(100%,480px);padding:22px 24px;color:#20180b;background:linear-gradient(115deg,#fff0c5,#e7c77e 48%,#f9e8b6);border:1px solid #fff4d4;border-radius:17px;box-shadow:0 24px 65px #0009,0 0 0 8px #d7ad5510;transform:rotate(-2deg);overflow:hidden}
+.physical-ticket:before,.physical-ticket:after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#0b1119;transform:translateY(-50%);z-index:2}.physical-ticket:before{left:-14px}.physical-ticket:after{right:-14px}
+.physical-ticket-top,.physical-ticket-bottom{display:flex;justify-content:space-between;gap:10px;font-size:9px;font-weight:950;letter-spacing:1.5px}
+.physical-ticket-top{padding-bottom:14px;border-bottom:1px dashed #87652e}
+.physical-ticket-title{text-align:center;font-size:clamp(22px,3vw,31px);font-weight:1000;letter-spacing:2px;margin:20px 0 16px}
+.physical-ticket-numbers{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.physical-ticket-numbers span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#211a0d;color:#ffe6a6;font-size:clamp(14px,2vw,21px);font-weight:950;box-shadow:inset 0 2px 5px #0008}
+.physical-ticket-meta{display:flex;justify-content:space-between;gap:12px;margin:20px 0;padding:14px 0;border-top:1px dashed #87652e;border-bottom:1px dashed #87652e}
+.physical-ticket-meta small{display:block;font-size:8px;letter-spacing:1.2px;font-weight:900;opacity:.7}.physical-ticket-meta b{display:block;font-size:16px;margin-top:4px}.physical-ticket-meta i{font-size:8px;font-style:normal}
+.physical-ticket-bottom{font-size:8px;color:#604a25}
+.ticket-orbit{position:absolute;width:300px;height:300px;border:1px solid #d8ae5b44;border-radius:50%;display:grid;place-items:center;color:#d9b15e55;font-size:180px}
+.lottery-dashboard{display:grid;grid-template-columns:1.4fr .6fr;gap:16px;margin:10px 0 20px}
+.lottery-draw-card,.lottery-round-card{padding:25px;border:1px solid #3b4d60;border-radius:21px;background:linear-gradient(145deg,#172536,#0c131d);box-shadow:0 16px 42px #0004}
+.lottery-draw-card h2{font-size:clamp(24px,3vw,34px);margin:8px 0}
+.lottery-prize-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.lottery-prize-row small{display:block;color:#aab6c3;font-size:9px;letter-spacing:1.1px}.lottery-prize-row strong{display:block;color:#ffe0a0;font-size:clamp(18px,2.4vw,27px);margin-top:5px}
+.lottery-draw-card .goldbtn{margin-right:12px}.lottery-draw-card .status{margin-top:12px}
+.lottery-round-card{text-align:center}.lottery-round-card h3{margin:8px 0}.round-emblem{font-size:52px;color:#ffe1a0;text-shadow:0 0 25px #d6a84b55}
+.lottery-secondary-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0 32px}
+@media(max-width:820px){.lottery-home-hero,.lottery-dashboard{grid-template-columns:1fr}.lottery-home-hero{padding-top:35px;gap:8px}.physical-ticket-wrap{min-height:300px}.lottery-round-card{text-align:left}.round-emblem{display:none}}
+@media(max-width:540px){.lottery-copy h1{font-size:44px;letter-spacing:-2px}.physical-ticket-wrap{padding:12px 4px;min-height:260px}.physical-ticket{padding:17px 19px}.physical-ticket-title{margin:14px 0}.physical-ticket-meta{margin:14px 0}.lottery-prize-row{gap:7px}.lottery-prize-row small{font-size:8px}.lottery-prize-row strong{font-size:18px}.lottery-draw-card,.lottery-round-card{padding:19px}}
+
 </style>
 </head>
 <body>
@@ -59,12 +87,13 @@ body{background:radial-gradient(ellipse at 82% -12%,#49331666 0,transparent 34%)
 </div></header>
 <main class="wrap">
 <section id="home" class="view active">
-<div class="hero"><div><div class="eyebrow">The main event · The Royale ticket hall</div><h1>YOUR TICKET.<br><span>YOUR MOMENT.</span></h1>
-<p class="lead">Welcome to Luck Royale. The ticket hall is the centre of the experience: explore the draw, keep track of your demo tickets and discover the Royale Arcade while we prepare for launch.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="goldbtn" onclick="go('checkout')">Explore the ticket hall</button><button class="outline" onclick="go('tickets')">View my tickets</button></div>
-<p class="muted" style="font-size:12px;margin-top:16px">Pre-launch preview · Demo tickets are free and have no monetary value.</p></div>
-<div class="heroart"><div class="crown">♛<small>THE ROYALE EXPERIENCE</small></div></div></div>
-<div class="ticket-hero"><div><div class="eyebrow">The centrepiece · Royale draw</div><h2>Every story starts with a ticket.</h2><p>Explore the proposed ticket experience, generate free demo codes and keep your ticket history in one place. Real entries remain disabled until approvals are in place.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:17px"><button class="goldbtn" onclick="go('checkout')">Open ticket hall</button><button class="outline" onclick="go('how')">How the draw works</button></div></div><div class="ticket-stamp">♛</div></div>
+<div class="hero lottery-home-hero"><div class="lottery-copy"><div class="eyebrow">Luck Royale · The main event</div><h1>YOUR NUMBERS.<br><span>YOUR ROYALE DRAW.</span></h1>
+<p class="lead">This is where Luck Royale begins. Get your lottery ticket, keep its unique number safe, and follow the draw. The Arcade is a bonus — the lottery is the heart of the experience.</p>
+<div class="lottery-actions"><button class="goldbtn" onclick="go('checkout')">Get lottery tickets</button><button class="outline" onclick="go('tickets')">Open my ticket wallet</button></div>
+<p class="muted" style="font-size:12px;margin-top:16px">Pre-launch preview · Ticket generation is free demo-only. No paid entries or prizes are active.</p></div>
+<div class="physical-ticket-wrap"><div class="physical-ticket"><div class="physical-ticket-top"><span>♛ LUCK ROYALE</span><span>LOTTERY TICKET</span></div><div class="physical-ticket-title">THE ROYALE DRAW</div><div class="physical-ticket-numbers"><span>08</span><span>14</span><span>23</span><span>31</span><span>42</span><span>♛</span></div><div class="physical-ticket-meta"><div><small>DRAW ENTRY</small><b>₦100 <i>proposed</i></b></div><div><small>TICKET ID</small><b>LR-DEMO-0001</b></div></div><div class="physical-ticket-bottom"><span>DEMO SAMPLE · NO CASH VALUE</span><span>NOT A VALID ENTRY</span></div></div><div class="ticket-orbit">♛</div></div></div>
+<div class="lottery-dashboard"><div class="lottery-draw-card"><div class="eyebrow">The current draw</div><h2>One ticket could be your moment.</h2><p class="muted">Choose your ticket quantity, receive a unique ticket code for every entry, and check your wallet for your collection.</p><div class="lottery-prize-row"><div><small>PROPOSED TICKET PRICE</small><strong>₦100</strong></div><div><small>PROPOSED DRAW PRIZE</small><strong>₦10,000</strong></div><div><small>WINNERS PER DRAW</small><strong>1</strong></div></div><button class="goldbtn" onclick="go('checkout')">Enter the ticket hall</button><span class="status off">DRAW NOT ACTIVE</span></div><aside class="lottery-round-card"><div class="eyebrow">Draw status</div><div class="round-emblem">♛</div><h3>Next Royale Draw</h3><span class="status off">PRE-LAUNCH</span><div class="drawbox"><div class="smallcaps">DEMO COUNTDOWN ONLY</div><div class="bigprice" style="font-size:27px" id="roundTimer">12:00:00</div><p class="muted" style="font-size:12px;margin:0" id="roundStatus">Preview timer · no live draw is running.</p></div><button class="outline" style="width:100%" onclick="go('how')">How the lottery works</button></aside></div>
+<div class="lottery-secondary-links"><button class="outline" onclick="go('tickets')">My tickets & codes</button><button class="quiet" onclick="go('games')">Visit the Arcade →</button><button class="quiet" onclick="go('rules')">Read the rules →</button></div>
 <div class="stats"><div class="stat"><small>PROPOSED ENTRY PRICE</small><strong>₦100</strong></div><div class="stat"><small>PROPOSED WINNER PRIZE</small><strong>₦10,000</strong></div><div class="stat"><small>DRAW FORMAT</small><strong>1 WINNER</strong></div></div>
 <div class="grid2"><section class="panel"><div class="eyebrow">The Royale Draw</div><h2>Your chance starts with one entry.</h2><p class="muted">The proposed draw uses paid entries and verified referrals. Every valid ticket contributes to the draw; eligible referrals increase a participant’s entry weight. More referrals improve the chance, but nobody is guaranteed to win.</p>
 <div class="rowline"><span class="muted">Proposed ticket price</span><b class="price">₦100</b></div><div class="rowline"><span class="muted">Proposed prize to one winner</span><b class="price">₦10,000</b></div>
